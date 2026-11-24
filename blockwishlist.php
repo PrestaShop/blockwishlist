@@ -72,7 +72,7 @@ class BlockWishList extends Module
     {
         $this->name = 'blockwishlist';
         $this->tab = 'front_office_features';
-        $this->version = '4.0.2';
+        $this->version = '5.0.0';
         $this->module_key = '5146cc4d78e11a291d2e89104cc8b931';
         $this->author = 'PrestaShop';
         $this->need_instance = 0;
