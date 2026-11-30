@@ -30,14 +30,15 @@ describe('Lists page', () => {
         <div data-ps-target="wishlist-lists">
           <ul>
             <li data-ps-ref="wishlist-list-item" data-id="2" data-name="Gifts" data-share-url="http://shop/share">
-              <a href="#">
-                <button type="button" data-ps-action="wishlist-toggle-menu"></button>
-                <div data-ps-ref="wishlist-list-menu">
+              <a href="#">Gifts</a>
+              <div class="dropdown">
+                <button type="button" data-toggle="dropdown"></button>
+                <div class="dropdown-menu">
                   <button type="button" data-ps-action="wishlist-rename"></button>
                   <button type="button" data-ps-action="wishlist-share"></button>
                 </div>
-                <button type="button" data-ps-action="wishlist-delete"></button>
-              </a>
+              </div>
+              <button type="button" data-ps-action="wishlist-delete"></button>
             </li>
           </ul>
         </div>
@@ -49,16 +50,6 @@ describe('Lists page', () => {
     ['showCreateWishlist', 'showRenameWishlist', 'showShareWishlist', 'showDeleteWishlist'].forEach(
       (name) => EventBus.$on(name, (event) => events.push({name, event})),
     );
-  });
-
-  it('should toggle the actions of a list, and close them when clicking elsewhere', () => {
-    const menu = document.querySelector('[data-ps-ref="wishlist-list-menu"]');
-
-    action('wishlist-toggle-menu').click();
-    expect(menu.classList.contains('show')).toBe(true);
-
-    document.body.click();
-    expect(menu.classList.contains('show')).toBe(false);
   });
 
   it('should send the list to the modals', () => {

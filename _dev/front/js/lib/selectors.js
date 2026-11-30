@@ -43,7 +43,6 @@ export default {
   },
   modal: {
     dialog: ref('wishlist-modal'),
-    backdrop: ref('wishlist-modal-backdrop'),
     close: action('wishlist-close-modal'),
   },
   addToWishlist: {
@@ -66,7 +65,6 @@ export default {
   },
   lists: {
     item: ref('wishlist-list-item'),
-    menu: ref('wishlist-list-menu'),
     action: '[data-ps-action]',
     area: target('wishlist-lists'),
   },

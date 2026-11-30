@@ -26,10 +26,10 @@
     <div class="modal-dialog modal-dialog-centered" role="document">
       <div class="modal-content">
         <div class="modal-header">
-          <h5 class="modal-title">{$wishlistsTitlePage}</h5>
-          <button type="button" class="close" data-dismiss="modal" data-ps-action="wishlist-close-modal" aria-label="{l s='Close' d='Shop.Theme.Global'}">
+          <button type="button" class="close" data-dismiss="modal" data-bs-dismiss="modal" data-ps-action="wishlist-close-modal" aria-label="{l s='Close' d='Shop.Theme.Global'}">
             <span aria-hidden="true">×</span>
           </button>
+          <h5 class="modal-title">{$wishlistsTitlePage}</h5>
         </div>
 
         <div class="modal-body">
@@ -63,6 +63,4 @@
       </div>
     </div>
   </div>
-
-  <div class="modal-backdrop fade" data-ps-ref="wishlist-modal-backdrop"></div>
 </div>

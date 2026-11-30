@@ -20,19 +20,7 @@ import EventBus from '../lib/event-bus';
 import refresh from '../lib/refresh';
 import selectors from '../lib/selectors';
 
-const closeMenus = () => {
-  document.querySelectorAll(`${selectors.lists.menu}.show`).forEach((menu) => {
-    menu.classList.remove('show');
-  });
-};
-
 const actions = {
-  'wishlist-toggle-menu': (item) => {
-    const menu = item.querySelector(selectors.lists.menu);
-    const isOpen = menu.classList.contains('show');
-    closeMenus();
-    menu.classList.toggle('show', !isOpen);
-  },
   'wishlist-rename': (item) => EventBus.$emit('showRenameWishlist', {
     detail: {listId: parseInt(item.dataset.id, 10), title: item.dataset.name},
   }),
@@ -45,29 +33,19 @@ const actions = {
 };
 
 /**
- * The page of the customer lists, rendered by the server and reloaded after each change
+ * The page of the customer lists, rendered by the server and reloaded after each change.
+ * The menu of the actions of a list is the dropdown of the theme.
  *
  * @param {HTMLElement} container
  */
 export default function initListsPage(container) {
   document.addEventListener('click', (event) => {
     const button = event.target.closest(`${selectors.lists.item} ${selectors.lists.action}`);
+    const action = button && actions[button.dataset.psAction];
 
-    if (!button) {
-      closeMenus();
-
-      return;
-    }
-
-    // The actions are rendered inside the link to the list
-    event.preventDefault();
-    const {psAction} = button.dataset;
-
-    if (psAction !== 'wishlist-toggle-menu') {
-      closeMenus();
-    }
-    if (actions[psAction]) {
-      actions[psAction](button.closest(selectors.lists.item));
+    if (action) {
+      event.preventDefault();
+      action(button.closest(selectors.lists.item));
     }
   });
 

@@ -32,8 +32,7 @@ export default function initCreate(root) {
   EventBus.$on('showCreateWishlist', (event) => {
     fromAddToWishlist = Boolean(event && event.detail && event.detail.fromAddToWishlist);
     input.value = '';
-    modal.open();
-    input.focus();
+    modal.open().then(() => input.focus());
   });
 
   form.addEventListener('submit', async (event) => {
@@ -53,7 +52,7 @@ export default function initCreate(root) {
     const response = await createList(root.dataset.url, input.value);
     notify(response);
     EventBus.$emit('refetchList');
-    modal.close();
+    await modal.close();
 
     if (fromAddToWishlist) {
       EventBus.$emit('showAddToWishList', {

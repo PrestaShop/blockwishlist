@@ -32,8 +32,7 @@ export default function initRename(root) {
   EventBus.$on('showRenameWishlist', (event) => {
     ({listId} = event.detail);
     input.value = event.detail.title;
-    modal.open();
-    input.focus();
+    modal.open().then(() => input.focus());
   });
 
   form.addEventListener('submit', async (event) => {
