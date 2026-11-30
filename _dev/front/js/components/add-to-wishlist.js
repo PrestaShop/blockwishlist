@@ -108,9 +108,9 @@ export default function initAddToWishlist(root) {
     });
   });
 
-  root.querySelector(selectors.createList).addEventListener('click', (event) => {
+  root.querySelector(selectors.createList).addEventListener('click', async (event) => {
     event.preventDefault();
-    modal.close();
+    await modal.close();
     EventBus.$emit('showCreateWishlist', {
       detail: {
         fromAddToWishlist: true,

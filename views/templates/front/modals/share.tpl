@@ -24,25 +24,25 @@
     <div class="modal-dialog modal-dialog-centered" role="document">
       <form class="modal-content">
         <div class="modal-header">
-          <h5 class="modal-title">{l s='Share wishlist' d='Modules.Blockwishlist.Shop'}</h5>
-          <button type="button" class="close" data-dismiss="modal" data-ps-action="wishlist-close-modal" aria-label="{l s='Close' d='Shop.Theme.Global'}">
+          <button type="button" class="close" data-dismiss="modal" data-bs-dismiss="modal" data-ps-action="wishlist-close-modal" aria-label="{l s='Close' d='Shop.Theme.Global'}">
             <span aria-hidden="true">×</span>
           </button>
+          <h5 class="modal-title">{l s='Share wishlist' d='Modules.Blockwishlist.Shop'}</h5>
         </div>
         <div class="modal-body">
           <div class="form-group form-group-lg">
-            <label class="form-control-label" for="input2">{l s='Share link' d='Modules.Blockwishlist.Shop'}</label>
+            <label class="form-control-label" for="wishlist-share-url">{l s='Share link' d='Modules.Blockwishlist.Shop'}</label>
             <input
               type="text"
               class="form-control form-control-lg"
-              id="input2"
+              id="wishlist-share-url"
               name="url"
               readonly
             />
           </div>
         </div>
         <div class="modal-footer">
-          <button type="button" class="modal-cancel btn btn-secondary" data-dismiss="modal" data-ps-action="wishlist-close-modal">
+          <button type="button" class="modal-cancel btn btn-secondary" data-dismiss="modal" data-bs-dismiss="modal" data-ps-action="wishlist-close-modal">
             {l s='Cancel' d='Modules.Blockwishlist.Shop'}
           </button>
           <button type="submit" class="btn btn-primary">
@@ -52,6 +52,4 @@
       </form>
     </div>
   </div>
-
-  <div class="modal-backdrop fade" data-ps-ref="wishlist-modal-backdrop"></div>
 </div>

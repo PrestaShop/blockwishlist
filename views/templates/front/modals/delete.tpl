@@ -26,20 +26,20 @@
     <div class="modal-dialog modal-dialog-centered" role="document">
       <form class="modal-content">
         <div class="modal-header">
+          <button type="button" class="close" data-dismiss="modal" data-bs-dismiss="modal" data-ps-action="wishlist-close-modal" aria-label="{l s='Close' d='Shop.Theme.Global'}">
+            <span aria-hidden="true">×</span>
+          </button>
           <h5 class="modal-title">
             <span data-ps-ref="wishlist-delete-product">{l s='Remove product from wishlist' d='Modules.Blockwishlist.Shop'}</span>
             <span data-ps-ref="wishlist-delete-list">{l s='Delete wishlist' d='Modules.Blockwishlist.Shop'}</span>
           </h5>
-          <button type="button" class="close" data-dismiss="modal" data-ps-action="wishlist-close-modal" aria-label="{l s='Close' d='Shop.Theme.Global'}">
-            <span aria-hidden="true">×</span>
-          </button>
         </div>
         <div class="modal-body" data-ps-ref="wishlist-delete-product">
           {* %nameofthewishlist% is replaced by the name of the list *}
           <p class="modal-text" data-ps-ref="wishlist-delete-message">{l s='The product will be removed from "%nameofthewishlist%".' d='Modules.Blockwishlist.Shop'}</p>
         </div>
         <div class="modal-footer">
-          <button type="button" class="modal-cancel btn btn-secondary" data-dismiss="modal" data-ps-action="wishlist-close-modal">
+          <button type="button" class="modal-cancel btn btn-secondary" data-dismiss="modal" data-bs-dismiss="modal" data-ps-action="wishlist-close-modal">
             {l s='Cancel' d='Modules.Blockwishlist.Shop'}
           </button>
           <button type="submit" class="btn btn-primary">
@@ -50,6 +50,4 @@
       </form>
     </div>
   </div>
-
-  <div class="modal-backdrop fade" data-ps-ref="wishlist-modal-backdrop"></div>
 </div>

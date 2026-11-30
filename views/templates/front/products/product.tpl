@@ -58,17 +58,6 @@
       {else}
         <img src="{$urls.no_picture_image.bySize.home_default.url}" loading="lazy">
       {/if}
-
-      {if $product.show_availability}
-    <p class="wishlist-product-availability">
-      {if $product.availability == 'unavailable'}
-        <i class="material-icons">block</i>
-      {elseif $product.availability == 'last_remaining_items'}
-        <i class="material-icons">warning</i>
-      {/if}
-      {$product.availability_message}
-    </p>
-  {/if}
     </div>
 
     <div class="wishlist-product-right">
@@ -114,14 +103,19 @@
     </button>
 
     {if !$isGuest}
-      <button type="button" class="wishlist-button-add" data-ps-action="wishlist-remove-product">
-        <i class="material-icons">delete</i>
+      <button
+        type="button"
+        class="wishlist-button-add"
+        data-ps-action="wishlist-remove-product"
+        aria-label="{l s='Remove' d='Modules.Blockwishlist.Shop'}"
+      >
+        <i class="material-icons" aria-hidden="true">delete</i>
       </button>
     {/if}
   </div>
 
   {if $product.show_availability}
-    <p class="wishlist-product-availability wishlist-product-availability-responsive">
+    <p class="wishlist-product-availability">
       {if $product.availability == 'unavailable'}
         <i class="material-icons">block</i>
       {elseif $product.availability == 'last_remaining_items'}

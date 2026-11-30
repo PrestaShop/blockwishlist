@@ -16,56 +16,40 @@
  * @copyright Since 2007 PrestaShop SA and Contributors
  * @license   https://opensource.org/licenses/AFL-3.0 Academic Free License version 3.0
  */
-@import 'variables';
+// Used when the theme has no toasts of its own
+.wishlist-toast {
+  position: fixed;
+  top: 4.375rem;
+  inset-inline-end: 1.25rem;
+  z-index: 9999;
+  padding: 0.875rem 1.25rem;
+  border-radius: 0.25rem;
+  background-color: #fff;
+  box-shadow: 0 0.125rem 0.625rem rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease-out;
 
-.wishlist {
-  &-toast {
-    padding: 0.875rem 1.25rem;
-    box-sizing: border-box;
-    width: auto;
-    border: 1px solid #e5e5e5;
-    border-radius: 4px;
-    background-color: #ffffff;
-    box-shadow: 0.125rem 0.125rem 0.625rem 0 rgba(0, 0, 0, 0.2);
-    position: fixed;
-    right: 1.25rem;
-    z-index: 9999;
-    top: 4.375rem;
-    transition: 0.2s ease-out;
-    transform: translateY(-10px);
-    pointer-events: none;
-    opacity: 0;
+  &.isActive {
+    opacity: 1;
+    pointer-events: all;
+  }
 
-    &.success {
-      background-color: #69b92d;
-      border-color: #69b92d;
+  &.success,
+  &.error {
+    color: #fff;
+  }
 
-      .wishlist-toast-text {
-        color: white;
-      }
-    }
+  &.success {
+    background-color: #69b92d;
+  }
 
-    &.error {
-      background-color: #b9312d;
-      border-color: #b9312d;
+  &.error {
+    background-color: #b9312d;
+  }
 
-      .wishlist-toast-text {
-        color: white;
-      }
-    }
-
-    &.isActive {
-      transform: translateY(0);
-      pointer-events: all;
-      opacity: 1;
-    }
-
-    &-text {
-      color: #232323;
-      font-size: 0.875rem;
-      letter-spacing: 0;
-      line-height: 1.1875rem;
-      margin-bottom: 0;
-    }
+  &-text {
+    margin: 0;
+    color: inherit;
   }
 }

@@ -16,44 +16,28 @@
  * @copyright Since 2007 PrestaShop SA and Contributors
  * @license   https://opensource.org/licenses/AFL-3.0 Academic Free License version 3.0
  */
-@import 'variables';
+.wishlist-button-add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: #fff;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+}
 
-.wishlist {
-  &-button {
-    &-product {
-      margin-left: 1.25rem;
-    }
+.wishlist-button-product {
+  margin-inline-start: 1.25rem;
+}
 
-    &-add {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      height: 2.5rem;
-      width: 2.5rem;
-      min-width: 2.5rem;
-      padding-top: 0.1875rem;
-      background-color: #ffffff;
-      box-shadow: 0.125rem -0.125rem 0.25rem 0 rgba(0, 0, 0, 0.2);
-      border-radius: 50%;
-      cursor: pointer;
-      transition: 0.2s ease-out;
-      border: none;
-
-      &:hover {
-        opacity: 0.7;
-      }
-
-      &:focus {
-        outline: 0;
-      }
-
-      &:active {
-        transform: scale(1.2);
-      }
-
-      i {
-        color: #7a7a7a;
-      }
-    }
-  }
+// Heart added to the product miniatures
+.products article .wishlist-button-add {
+  position: absolute;
+  top: 0.625rem;
+  inset-inline-end: 0.625rem;
+  z-index: 10;
 }
