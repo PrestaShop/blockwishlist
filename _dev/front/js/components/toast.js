@@ -19,8 +19,15 @@
 import EventBus from '../lib/event-bus';
 import selectors from '../lib/selectors';
 
+// Types of the toasts of the module, and their equivalent in the themes
+const themeTypes = {
+  basic: 'info',
+  success: 'success',
+  error: 'danger',
+};
+
 /**
- * Display the messages sent with the showToast event.
+ * Display the messages sent with the showToast event, with the toasts of the theme when it ships them.
  * A message can be the name of a data attribute of the toast, holding the translated text.
  *
  * @param {HTMLElement} toast
@@ -32,11 +39,17 @@ export default function initToast(toast) {
 
   EventBus.$on('showToast', (event) => {
     const {message} = event.detail;
+    const translated = message ? (toast.dataset[message] || message) : text.textContent;
+    const {Theme} = window;
 
-    if (message) {
-      text.textContent = toast.dataset[message] || message;
+    if (Theme && Theme.components && Theme.components.useToast) {
+      const themeToast = Theme.components.useToast(translated, {type: themeTypes[event.detail.type] || 'info'});
+      themeToast.show();
+
+      return;
     }
 
+    text.textContent = translated;
     toast.classList.remove(type);
     type = event.detail.type || 'basic';
     toast.classList.add('isActive', type);

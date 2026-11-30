@@ -65,10 +65,101 @@ describe('Modal', () => {
     expect(clicks).toBe(0);
   });
 
-  it('should close the opened modals with Escape', () => {
-    modal.open();
+  it('should close the opened modals with Escape', async () => {
+    await modal.open();
+    const backdrops = document.querySelectorAll('.modal-backdrop').length;
     press(document.body, 'Escape');
 
     expect(modal.isOpen()).toBe(false);
+    expect(document.querySelectorAll('.modal-backdrop').length).toBeLessThan(backdrops);
+  });
+});
+
+describe('Modal of the theme', () => {
+  const createRoot = () => {
+    const root = document.createElement('div');
+    root.innerHTML = `
+      <div class="modal fade" data-ps-ref="wishlist-modal">
+        <button type="button" data-ps-action="wishlist-close-modal">Close</button>
+      </div>
+    `;
+    document.body.append(root);
+
+    return root;
+  };
+
+  afterEach(() => {
+    delete window.bootstrap;
+    delete window.jQuery;
+  });
+
+  it('should use the Bootstrap 5 modal exposed by the theme', async () => {
+    const calls = [];
+    window.bootstrap = {
+      Modal: {
+        getOrCreateInstance: (element) => ({
+          show: () => {
+            calls.push('show');
+            element.dispatchEvent(new window.Event('shown.bs.modal'));
+          },
+          hide: () => {
+            calls.push('hide');
+            element.dispatchEvent(new window.Event('hidden.bs.modal'));
+          },
+        }),
+      },
+    };
+    const root = createRoot();
+    const modal = createModal(root);
+
+    await modal.open();
+    expect(modal.isOpen()).toBe(true);
+
+    root.querySelector('[data-ps-action="wishlist-close-modal"]').click();
+    expect(modal.isOpen()).toBe(false);
+    expect(calls).toEqual(['show', 'hide']);
+    expect(root.querySelector('.modal').classList.contains('show')).toBe(false);
+  });
+
+  it('should know when the theme closes the modal', async () => {
+    window.bootstrap = {
+      Modal: {
+        getOrCreateInstance: (element) => ({
+          show: () => element.dispatchEvent(new window.Event('shown.bs.modal')),
+          hide: () => {},
+        }),
+      },
+    };
+    const root = createRoot();
+    const modal = createModal(root);
+
+    await modal.open();
+    root.querySelector('.modal').dispatchEvent(new window.Event('hidden.bs.modal'));
+
+    expect(modal.isOpen()).toBe(false);
+  });
+
+  it('should use the jQuery plugin of Bootstrap 4', async () => {
+    const calls = [];
+    const handlers = {};
+    const $element = {
+      modal: (action) => {
+        calls.push(action);
+        (handlers[action === 'show' ? 'shown.bs.modal' : 'hidden.bs.modal'] || []).splice(0).forEach((h) => h());
+      },
+      on: () => $element,
+      one: (event, handler) => {
+        handlers[event] = [...(handlers[event] || []), handler];
+
+        return $element;
+      },
+    };
+    window.jQuery = Object.assign(() => $element, {fn: {modal: () => {}}});
+    const modal = createModal(createRoot());
+
+    await modal.open();
+    await modal.close();
+
+    expect(calls).toEqual(['show', 'hide']);
   });
 });

@@ -33,32 +33,52 @@
               {$wishlist.name}
               <span>({$wishlist.nbProducts|intval})</span>
             </p>
+          </a>
 
-            <div class="wishlist-list-item-right">
-              {if $wishlist.default}
-                <button type="button" data-ps-action="wishlist-share">
-                  <i class="material-icons">share</i>
-                </button>
-              {else}
-                <button type="button" class="wishlist-list-item-actions" data-ps-action="wishlist-toggle-menu">
-                  <i class="material-icons">more_vert</i>
+          <div class="wishlist-list-item-right">
+            {if $wishlist.default}
+              <button
+                type="button"
+                class="btn btn-link"
+                data-ps-action="wishlist-share"
+                aria-label="{l s='Share' d='Modules.Blockwishlist.Shop'}"
+              >
+                <i class="material-icons" aria-hidden="true">share</i>
+              </button>
+            {else}
+              <div class="dropdown">
+                <button
+                  type="button"
+                  class="wishlist-list-item-actions btn btn-link"
+                  data-toggle="dropdown"
+                  data-bs-toggle="dropdown"
+                  aria-haspopup="true"
+                  aria-expanded="false"
+                  aria-label="{l s='Actions' d='Modules.Blockwishlist.Shop'}"
+                >
+                  <i class="material-icons" aria-hidden="true">more_vert</i>
                 </button>
 
-                <div class="dropdown-menu" data-ps-ref="wishlist-list-menu">
-                  <button type="button" data-ps-action="wishlist-rename">
+                <div class="dropdown-menu dropdown-menu-right dropdown-menu-end">
+                  <button type="button" class="dropdown-item" data-ps-action="wishlist-rename">
                     {l s='Rename' d='Modules.Blockwishlist.Shop'}
                   </button>
-                  <button type="button" data-ps-action="wishlist-share">
+                  <button type="button" class="dropdown-item" data-ps-action="wishlist-share">
                     {l s='Share' d='Modules.Blockwishlist.Shop'}
                   </button>
                 </div>
+              </div>
 
-                <button type="button" data-ps-action="wishlist-delete">
-                  <i class="material-icons">delete</i>
-                </button>
-              {/if}
-            </div>
-          </a>
+              <button
+                type="button"
+                class="btn btn-link"
+                data-ps-action="wishlist-delete"
+                aria-label="{l s='Delete' d='Modules.Blockwishlist.Shop'}"
+              >
+                <i class="material-icons" aria-hidden="true">delete</i>
+              </button>
+            {/if}
+          </div>
         </li>
       {/foreach}
     </ul>

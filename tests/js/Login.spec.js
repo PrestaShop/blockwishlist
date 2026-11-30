@@ -32,12 +32,14 @@ describe('Login', () => {
     EventBus.$emit('showLogin');
 
     expect(root.querySelector('.wishlist-modal').classList.contains('show')).toBe(true);
-    expect(root.querySelector('.modal-backdrop').classList.contains('in')).toBe(true);
+    expect(document.querySelector('body > .modal-backdrop').classList.contains('show')).toBe(true);
   });
 
   it('should close when clicking on the cancel button', () => {
+    const backdrops = document.querySelectorAll('.modal-backdrop').length;
     root.querySelector('.modal-cancel').click();
 
     expect(root.querySelector('.wishlist-modal').classList.contains('show')).toBe(false);
+    expect(document.querySelectorAll('.modal-backdrop').length).toBe(backdrops - 1);
   });
 });
