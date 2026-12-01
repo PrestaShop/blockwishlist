@@ -427,6 +427,8 @@ test.describe('Wishlist module - Add a product to a list', async () => {
   });
 
   test('should empty the wishlist', async function () {
+    // Each removal waits for its toast to show and hide
+    test.setTimeout(60000);
     await utilsTest.addContextItem(test.info(), 'testIdentifier', 'emptyWishlist', baseContext);
 
     for (let idxProduct = 1; idxProduct <= 4; idxProduct++) {
