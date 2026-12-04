@@ -17,15 +17,7 @@
  * @license   https://opensource.org/licenses/AFL-3.0 Academic Free License version 3.0
  *}
 {$wishlistQuantity = $product.wishlist_quantity|intval}
-{$quantityAvailable = $product.quantity_available|intval}
-{$cartQuantity = $product.cart_quantity|intval}
-{if $product.allow_oosp || $product.customizable}
-  {$isDisabled = false}
-{elseif isset($product.quantity_available) && ($wishlistQuantity > $quantityAvailable || (isset($product.cart_quantity) && ($cartQuantity >= $quantityAvailable || ($cartQuantity && $cartQuantity + $wishlistQuantity > $quantityAvailable))))}
-  {$isDisabled = true}
-{else}
-  {$isDisabled = !$product.add_to_cart_url}
-{/if}
+{$isDisabled = !$product.add_to_cart_url && !$product.customizable}
 
 <div
   class="wishlist-product"
