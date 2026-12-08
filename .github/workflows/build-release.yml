@@ -19,7 +19,7 @@ jobs:
           cd blockwishlist
 
       - name: Install Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: 20.x
 
@@ -66,14 +66,12 @@ jobs:
           name: ${{ github.event.repository.name }}
 
       - id: release_info
-        uses: toolmantim/release-drafter@v7
+        uses: toolmantim/release-drafter@v7.11.0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Prepare for Release
-        run: |
-          cd ${{ github.event.repository.name }}
-          zip -r ${{ github.event.repository.name }}.zip ${{ github.event.repository.name }}
+        run: zip -r ${{ github.event.repository.name }}.zip ${{ github.event.repository.name }}
 
       - name: Clean existing assets
         shell: bash
@@ -93,6 +91,6 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           upload_url: ${{ steps.release_info.outputs.upload_url }}
-          asset_path: ./${{ github.event.repository.name }}/${{ github.event.repository.name }}.zip
+          asset_path: ./${{ github.event.repository.name }}.zip
           asset_name: ${{ github.event.repository.name }}.zip
           asset_content_type: application/zip
