@@ -2,7 +2,7 @@
 
 ## From 4.x to 5.0
 
-blockwishlist 5.0 removes Vue.js and GraphQL from the front office. The wishlist is now rendered by plain Smarty templates, which a theme can override like any other module template, and driven by a single vanilla script (`public/wishlist.bundle.js`).
+blockwishlist 5.0 removes Vue.js and GraphQL from the front office. The wishlist is now rendered by plain Smarty templates, which a theme can override like any other module template, and driven by a single vanilla script (`public/wishlist.bundle.js`). It requires PrestaShop 9.3.0 or later.
 
 The hooks, the database and the configuration are unchanged: the upgrade only removes the files of 4.x that 5.0 no longer uses (the Vue.js and GraphQL bundles of `public/`, and the former templates). Only themes and modules that customized or extended the front office are concerned.
 

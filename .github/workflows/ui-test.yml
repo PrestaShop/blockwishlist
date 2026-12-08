@@ -25,18 +25,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - PS_VERSION: '9.0.3'
-            PS_VERSION_DOCKER: '9.0.3-3.0-classic'
-            PHP_VERSION: '8.4'
-            PS_THEME_FO: 'classic'
-          - PS_VERSION: '9.1.x'
-            PS_VERSION_DOCKER: '9.1.x'
-            PHP_VERSION: '8.4'
-            PS_THEME_FO: 'classic'
-          - PS_VERSION: '9.2.x'
-            PS_VERSION_DOCKER: '9.2.x'
-            PHP_VERSION: '8.4'
-            PS_THEME_FO: 'hummingbird'
           - PS_VERSION: 'nightly'
             PS_VERSION_DOCKER: 'nightly'
             PHP_VERSION: '8.4'
@@ -127,12 +115,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - PS_VERSION: '9.0.3'
-            PHP_VERSION: '8.4'
-          - PS_VERSION: '9.1.x'
-            PHP_VERSION: '8.4'
-          - PS_VERSION: '9.2.x'
-            PHP_VERSION: '8.4'
           - PS_VERSION: 'nightly'
             PHP_VERSION: '8.4'
 
