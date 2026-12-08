@@ -6,7 +6,7 @@ Adds a block containing the customer's wishlists.
 
 ## Compatibility
 
-PrestaShop: `8.2.0` or later
+PrestaShop: `9.3.0` or later
 
 ## Multistore compatibility
 
