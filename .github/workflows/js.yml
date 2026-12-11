@@ -6,7 +6,7 @@ jobs:
         runs-on: ubuntu-latest
         strategy:
             matrix:
-                node-versions: [ '16', '20' ]
+                node-versions: [ '16', '20', '26' ]
         steps:
             - name: Checkout
               uses: actions/checkout@v7
