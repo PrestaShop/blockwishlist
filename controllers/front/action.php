@@ -381,17 +381,19 @@ class BlockWishListActionModuleFrontController extends ModuleFrontController
             $params['quantity']
         );
 
-        // Transform an add to favorite
-        Db::getInstance()->execute('
-            UPDATE `' . _DB_PREFIX_ . 'blockwishlist_statistics`
-            SET `id_cart` = ' . (int) $this->context->cart->id . '
-            WHERE `id_cart` = 0
-            AND `id_product` = ' . (int) $params['id_product'] . '
-            AND `id_product_attribute` = ' . (int) $params['id_product_attribute'] . '
-            AND `id_shop`= ' . $this->context->shop->id
-        );
-
         if (true === $productAdd) {
+            // Transform an add to favorite into a conversion, only once the product was
+            // actually added to the cart. Running this before the success check recorded a
+            // "converted to cart" statistic even when addBoughtProduct() returned false.
+            Db::getInstance()->execute('
+                UPDATE `' . _DB_PREFIX_ . 'blockwishlist_statistics`
+                SET `id_cart` = ' . (int) $this->context->cart->id . '
+                WHERE `id_cart` = 0
+                AND `id_product` = ' . (int) $params['id_product'] . '
+                AND `id_product_attribute` = ' . (int) $params['id_product_attribute'] . '
+                AND `id_shop`= ' . $this->context->shop->id
+            );
+
             return $this->ajaxRender(
                 json_encode([
                     'success' => true,
