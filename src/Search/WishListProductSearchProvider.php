@@ -116,6 +116,8 @@ class WishListProductSearchProvider implements ProductSearchProviderInterface
         if ('products' === $type) {
             $querySearch->select('p.*');
             $querySearch->select('wp.quantity AS wishlist_quantity');
+            // The presenter checks the stock and the availability against this quantity
+            $querySearch->select('wp.quantity AS quantity_wanted');
             $querySearch->select('product_shop.*');
             $querySearch->select('stock.out_of_stock, IFNULL(stock.quantity, 0) AS quantity');
             $querySearch->select('pl.`description`, pl.`description_short`, pl.`link_rewrite`, pl.`meta_description`,
