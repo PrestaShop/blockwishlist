@@ -53,12 +53,17 @@ export default function initAddToWishlist(root) {
     loader.hidden = false;
     empty.hidden = true;
 
-    const lists = await getLists(root.dataset.url);
-    list.innerHTML = '';
-    list.append(...lists.map(renderItem));
-
-    loader.hidden = true;
-    empty.hidden = lists.length > 0;
+    try {
+      const lists = await getLists(root.dataset.url);
+      list.innerHTML = '';
+      list.append(...lists.map(renderItem));
+      empty.hidden = lists.length > 0;
+    } catch (error) {
+      // Retried when the modal opens again
+      loaded = false;
+    } finally {
+      loader.hidden = true;
+    }
   };
 
   EventBus.$on('showAddToWishList', (event) => {

@@ -77,10 +77,27 @@ const addToCart = async (product, button) => {
       },
     );
   } catch (error) {
+    button.disabled = false;
     prestashop.emit('handleError', {
       eventType: 'addProductToCart',
       resp: error,
     });
+  }
+};
+
+/**
+ * Reload the products, and the previous page when the last product of a page was removed
+ */
+const refreshProducts = async () => {
+  await refresh(selectors.products.area);
+
+  const url = new URL(window.location.href);
+  const page = parseInt(url.searchParams.get('page'), 10);
+
+  if (page > 1 && !document.querySelector(`${selectors.products.area} ${selectors.products.product}`)) {
+    url.searchParams.set('page', page - 1);
+    window.history.replaceState(window.history.state, '', url);
+    await refreshProducts();
   }
 };
 
@@ -114,5 +131,5 @@ export default function initProductsListPage() {
     }
   });
 
-  EventBus.$on('refetchList', () => refresh(selectors.products.area));
+  EventBus.$on('refetchList', refreshProducts);
 }

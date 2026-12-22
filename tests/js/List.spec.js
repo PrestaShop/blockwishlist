@@ -52,6 +52,10 @@ describe('Lists page', () => {
     );
   });
 
+  after(() => {
+    document.querySelector('[data-ps-component="wishlist-lists-page"]').remove();
+  });
+
   it('should send the list to the modals', () => {
     action('wishlist-rename').click();
     action('wishlist-share').click();

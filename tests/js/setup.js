@@ -16,7 +16,8 @@
  * @copyright Since 2007 PrestaShop SA and Contributors
  * @license   https://opensource.org/licenses/AFL-3.0 Academic Free License version 3.0
  */
-require('jsdom-global')();
+// An http URL, so that the pages can change their query string
+require('jsdom-global')(undefined, {url: 'http://shop/'});
 
 global.MutationObserver = window.MutationObserver;
 global.DOMParser = window.DOMParser;
