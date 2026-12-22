@@ -71,9 +71,7 @@
         </p>
 
         {if !$isGuest}
-          <a href="{$product.canonical_url}">
-            <i class="material-icons">create</i>
-          </a>
+          <i class="material-icons" aria-hidden="true">create</i>
         {/if}
       </div>
     </div>
